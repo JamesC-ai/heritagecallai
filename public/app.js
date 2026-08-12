@@ -96,13 +96,20 @@ function buildPlan() {
   updatePaidState(packActive ? "Current plan ready. Paid pack download is available." : "Current plan ready. Enter an HC- code after checkout to unlock the paid pack.");
 }
 
-function download(text, name) {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+function startDownload(text, name, onStarted, onFailed) {
+  let url = "";
+  try {
+    url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    onStarted();
+  } catch {
+    if (url) URL.revokeObjectURL(url);
+    onFailed();
+  }
 }
 
 function paidPackText() {
@@ -140,8 +147,24 @@ async function verifyCode(rawCode, { quiet = false } = {}) {
 form.addEventListener("submit", (event) => { event.preventDefault(); if (form.reportValidity()) buildPlan(); });
 form.addEventListener("input", invalidate);
 document.querySelector("#clearAll").addEventListener("click", () => { form.reset(); invalidate(); status.textContent = "Complete the reviewed call brief to build a current plan."; });
-downloadFree.addEventListener("click", () => { if (planIsCurrent()) download(currentPlan, "heritagecallai-call-plan.txt"); });
+downloadFree.addEventListener("click", () => {
+  if (!planIsCurrent()) return;
+  startDownload(
+    currentPlan,
+    "heritagecallai-call-plan.txt",
+    () => { status.textContent = "The browser started the free plan download. Check your downloads before closing this page."; },
+    () => { status.textContent = "The free plan download could not start. Your current plan is still available; try again."; },
+  );
+});
 document.querySelector("#activatePack").addEventListener("click", () => verifyCode(packCode.value));
-downloadPack.addEventListener("click", () => { if (packActive && planIsCurrent()) download(paidPackText(), "heritagecallai-family-call-practice-pack.txt"); });
+downloadPack.addEventListener("click", () => {
+  if (!packActive || !planIsCurrent()) return;
+  startDownload(
+    paidPackText(),
+    "heritagecallai-family-call-practice-pack.txt",
+    () => updatePaidState("The browser started the paid pack download. Check your downloads before closing this page."),
+    () => updatePaidState("The paid pack download could not start. Your current plan and verified activation are still available; try again."),
+  );
+});
 const storedCode = localStorage.getItem(STORAGE_KEY);
 if (storedCode) verifyCode(storedCode, { quiet: true }); else updatePaidState();

@@ -7,7 +7,7 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 await cp(publicDir, dist, { recursive: true });
 
-const routes = ["", "support", "privacy", "terms"];
+const routes = ["", "support", "privacy", "terms", "talk-to-grandparents-in-heritage-language"];
 for (const route of routes.slice(1)) {
   const target = new URL(`${route}/`, dist);
   await mkdir(target, { recursive: true });

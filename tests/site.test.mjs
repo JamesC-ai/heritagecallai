@@ -27,6 +27,17 @@ test("keeps payment and download behind the current plan", async () => {
   assert.doesNotMatch(script, /MediaRecorder|getUserMedia|SpeechRecognition|WebSocket/);
 });
 
+test("keeps free and paid downloads retryable through browser handoff", async () => {
+  const script = await readFile(new URL("app.js", dist), "utf8");
+  assert.match(script, /function startDownload\(text, name, onStarted, onFailed\)/);
+  assert.match(script, /window\.setTimeout\(\(\) => URL\.revokeObjectURL\(url\), 1000\)/);
+  assert.match(script, /browser started the free plan download/i);
+  assert.match(script, /current plan is still available; try again/i);
+  assert.match(script, /browser started the paid pack download/i);
+  assert.match(script, /current plan and verified activation are still available; try again/i);
+  assert.doesNotMatch(script, /downloaded successfully|download complete/i);
+});
+
 test("ships privacy-safe support and discovery routes", async () => {
   const support = await readFile(new URL("support.html", dist), "utf8");
   const privacy = await readFile(new URL("privacy.html", dist), "utf8");
@@ -38,11 +49,22 @@ test("ships privacy-safe support and discovery routes", async () => {
   assert.match(privacy, /not uploaded by the planning tool/);
   assert.match(terms, /does not provide authoritative translation/);
   assert.match(sitemap, /heritagecallai\.pages\.dev\/support/);
+  assert.match(sitemap, /heritagecallai\.pages\.dev\/talk-to-grandparents-in-heritage-language/);
 });
 
-test("builds extensionless policy routes", async () => {
-  for (const route of ["support", "privacy", "terms"]) {
+test("builds extensionless policy and intent routes", async () => {
+  for (const route of ["support", "privacy", "terms", "talk-to-grandparents-in-heritage-language"]) {
     const html = await readFile(new URL(`${route}/index.html`, dist), "utf8");
     assert.match(html, /HeritageCallAI/);
   }
+});
+
+test("keeps the grandparents call guide free-first and human-reviewed", async () => {
+  const guide = await readFile(new URL("talk-to-grandparents-in-heritage-language/index.html", dist), "utf8");
+  assert.match(guide, /Build the free call plan/);
+  assert.match(guide, /trusted speaker familiar with the intended regional variety/);
+  assert.match(guide, /Do not rely on an unreviewed automatic translation/);
+  assert.match(guide, /does not translate, score pronunciation, certify fluency/);
+  assert.match(guide, /utm_content=talk_to_grandparents/);
+  assert.doesNotMatch(guide, /guaranteed fluency|native-level|perfect pronunciation/i);
 });
