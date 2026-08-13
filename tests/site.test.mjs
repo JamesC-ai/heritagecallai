@@ -48,8 +48,8 @@ test("ships privacy-safe support and discovery routes", async () => {
   assert.match(support, /Complete a reviewed call plan before checkout or payment/);
   assert.match(privacy, /not uploaded by the planning tool/);
   assert.match(terms, /does not provide authoritative translation/);
-  assert.match(sitemap, /heritagecallai\.pages\.dev\/support/);
-  assert.match(sitemap, /heritagecallai\.pages\.dev\/talk-to-grandparents-in-heritage-language/);
+  assert.match(sitemap, /heritagecall\.pagecheckai\.com\/support/);
+  assert.match(sitemap, /heritagecall\.pagecheckai\.com\/talk-to-grandparents-in-heritage-language/);
 });
 
 test("builds extensionless policy and intent routes", async () => {
@@ -85,7 +85,7 @@ test("ships five distinct free-first practice guides", async () => {
     assert.match(html, /utm_source=seo/);
     assert.match(html, /trusted speaker|human-reviewed|human reviewer|named reviewer/);
     assert.match(html, /does not|No score|No proficiency|No translation/);
-    assert.match(sitemap, new RegExp(`heritagecallai\\.pages\\.dev/${route}`));
+    assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
     assert.doesNotMatch(html, /guaranteed fluency|native-level|perfect pronunciation|certified translation/i);
   }
   assert.equal(titles.size, routes.length);
@@ -107,7 +107,7 @@ test("ships five language and call-context planning guides", async () => {
     assert.match(html, /trusted speaker|human reviewer|human-reviewed/);
     assert.match(html, /does not translate|No automatic translation|does not generate translations/i);
     assert.match(home, new RegExp(`href="/${route}"`));
-    assert.match(sitemap, new RegExp(`heritagecallai\\.pages\\.dev/${route}`));
+    assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
     assert.doesNotMatch(html, /guaranteed fluency|native-level|perfect pronunciation|certified translation/i);
   }
 });
@@ -129,7 +129,7 @@ test("ships five privacy-safe family scenario guides", async () => {
     assert.match(html, /does not translate|No automatic translation/i);
     assert.match(html, /private|privacy/i);
     assert.match(home, new RegExp(`href="/${route}"`));
-    assert.match(sitemap, new RegExp(`heritagecallai\\.pages\\.dev/${route}`));
+    assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
   }
   assert.equal((sitemap.match(/<loc>/g) || []).length, 20);
 });
