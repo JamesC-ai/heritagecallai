@@ -28,6 +28,11 @@ const routes = [
   "family-photo-conversation-practice",
   "holiday-family-call-language-practice",
   "family-history-conversation-practice",
+  "spanish-heritage-family-call-practice",
+  "vietnamese-heritage-family-call-practice",
+  "korean-heritage-family-call-practice",
+  "arabic-heritage-family-call-practice",
+  "hindi-heritage-family-call-practice",
 ];
 for (const route of routes.slice(1)) {
   const target = new URL(`${route}/`, dist);

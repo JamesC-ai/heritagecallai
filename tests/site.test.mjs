@@ -131,5 +131,27 @@ test("ships five privacy-safe family scenario guides", async () => {
     assert.match(home, new RegExp(`href="/${route}"`));
     assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
   }
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 20);
+});
+
+test("ships five additional language-specific family call guides", async () => {
+  const routes = [
+    "spanish-heritage-family-call-practice",
+    "vietnamese-heritage-family-call-practice",
+    "korean-heritage-family-call-practice",
+    "arabic-heritage-family-call-practice",
+    "hindi-heritage-family-call-practice",
+  ];
+  const sitemap = await readFile(new URL("sitemap.xml", dist), "utf8");
+  const home = await readFile(new URL("index.html", dist), "utf8");
+  for (const route of routes) {
+    const html = await readFile(new URL(`${route}/index.html`, dist), "utf8");
+    assert.match(html, /utm_source=seo/);
+    assert.match(html, /trusted speaker familiar with the family variety/i);
+    assert.match(html, /does not translate/i);
+    assert.match(html, /private|privacy/i);
+    assert.match(home, new RegExp(`href="/${route}"`));
+    assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
+    assert.doesNotMatch(html, /guaranteed fluency|native-level|perfect pronunciation|certified translation/i);
+  }
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 25);
 });
