@@ -110,5 +110,26 @@ test("ships five language and call-context planning guides", async () => {
     assert.match(sitemap, new RegExp(`heritagecallai\\.pages\\.dev/${route}`));
     assert.doesNotMatch(html, /guaranteed fluency|native-level|perfect pronunciation|certified translation/i);
   }
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 15);
+});
+
+test("ships five privacy-safe family scenario guides", async () => {
+  const routes = [
+    "heritage-language-call-with-parents",
+    "family-recipe-heritage-language-call",
+    "family-photo-conversation-practice",
+    "holiday-family-call-language-practice",
+    "family-history-conversation-practice",
+  ];
+  const sitemap = await readFile(new URL("sitemap.xml", dist), "utf8");
+  const home = await readFile(new URL("index.html", dist), "utf8");
+  for (const route of routes) {
+    const html = await readFile(new URL(`${route}/index.html`, dist), "utf8");
+    assert.match(html, /utm_source=seo/);
+    assert.match(html, /trusted speaker|human reviewer|human-reviewed/);
+    assert.match(html, /does not translate|No automatic translation/i);
+    assert.match(html, /private|privacy/i);
+    assert.match(home, new RegExp(`href="/${route}"`));
+    assert.match(sitemap, new RegExp(`heritagecallai\\.pages\\.dev/${route}`));
+  }
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 20);
 });

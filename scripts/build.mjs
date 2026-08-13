@@ -23,6 +23,11 @@ const routes = [
   "tagalog-heritage-family-call-practice",
   "polish-heritage-family-conversation",
   "bilingual-family-call-topic-switching",
+  "heritage-language-call-with-parents",
+  "family-recipe-heritage-language-call",
+  "family-photo-conversation-practice",
+  "holiday-family-call-language-practice",
+  "family-history-conversation-practice",
 ];
 for (const route of routes.slice(1)) {
   const target = new URL(`${route}/`, dist);
