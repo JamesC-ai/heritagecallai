@@ -18,6 +18,11 @@ const routes = [
   "family-language-clarification-practice",
   "reviewed-heritage-language-phrase-planner",
   "adult-heritage-language-conversation-reflection",
+  "cantonese-family-call-practice-plan",
+  "hokkien-family-conversation-practice",
+  "tagalog-heritage-family-call-practice",
+  "polish-heritage-family-conversation",
+  "bilingual-family-call-topic-switching",
 ];
 for (const route of routes.slice(1)) {
   const target = new URL(`${route}/`, dist);
