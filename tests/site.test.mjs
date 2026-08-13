@@ -68,3 +68,25 @@ test("keeps the grandparents call guide free-first and human-reviewed", async ()
   assert.match(guide, /utm_content=talk_to_grandparents/);
   assert.doesNotMatch(guide, /guaranteed fluency|native-level|perfect pronunciation/i);
 });
+
+test("ships five distinct free-first practice guides", async () => {
+  const routes = [
+    "heritage-language-family-call-topics",
+    "heritage-speaker-speaking-gap-practice",
+    "family-language-clarification-practice",
+    "reviewed-heritage-language-phrase-planner",
+    "adult-heritage-language-conversation-reflection",
+  ];
+  const sitemap = await readFile(new URL("sitemap.xml", dist), "utf8");
+  const titles = new Set();
+  for (const route of routes) {
+    const html = await readFile(new URL(`${route}/index.html`, dist), "utf8");
+    titles.add(html.match(/<title>([^<]+)<\/title>/)?.[1]);
+    assert.match(html, /utm_source=seo/);
+    assert.match(html, /trusted speaker|human-reviewed|human reviewer|named reviewer/);
+    assert.match(html, /does not|No score|No proficiency|No translation/);
+    assert.match(sitemap, new RegExp(`heritagecallai\\.pages\\.dev/${route}`));
+    assert.doesNotMatch(html, /guaranteed fluency|native-level|perfect pronunciation|certified translation/i);
+  }
+  assert.equal(titles.size, routes.length);
+});

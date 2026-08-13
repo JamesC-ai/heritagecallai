@@ -7,7 +7,18 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 await cp(publicDir, dist, { recursive: true });
 
-const routes = ["", "support", "privacy", "terms", "talk-to-grandparents-in-heritage-language"];
+const routes = [
+  "",
+  "support",
+  "privacy",
+  "terms",
+  "talk-to-grandparents-in-heritage-language",
+  "heritage-language-family-call-topics",
+  "heritage-speaker-speaking-gap-practice",
+  "family-language-clarification-practice",
+  "reviewed-heritage-language-phrase-planner",
+  "adult-heritage-language-conversation-reflection",
+];
 for (const route of routes.slice(1)) {
   const target = new URL(`${route}/`, dist);
   await mkdir(target, { recursive: true });
