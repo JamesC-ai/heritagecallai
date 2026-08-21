@@ -38,6 +38,11 @@ const routes = [
   "greek-heritage-family-call-practice",
   "persian-heritage-family-call-practice",
   "urdu-heritage-family-call-practice",
+  "german-heritage-family-call-practice",
+  "portuguese-heritage-family-call-practice",
+  "japanese-heritage-family-call-practice",
+  "mandarin-heritage-family-call-practice",
+  "russian-heritage-family-call-practice",
 ];
 for (const route of routes.slice(1)) {
   const target = new URL(`${route}/`, dist);
