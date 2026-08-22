@@ -43,6 +43,7 @@ const routes = [
   "japanese-heritage-family-call-practice",
   "mandarin-heritage-family-call-practice",
   "russian-heritage-family-call-practice",
+  "heritage-language-weekly-family-call-plan",
 ];
 for (const route of routes.slice(1)) {
   const target = new URL(`${route}/`, dist);
