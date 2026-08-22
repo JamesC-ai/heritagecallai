@@ -24,6 +24,12 @@ test("keeps payment and download behind the current plan", async () => {
   assert.match(script, /family_call_practice_pack/);
   assert.match(script, /\^HC-/);
   assert.match(script, /fetch\(VERIFY_URL/);
+  assert.match(script, /new AbortController\(\)/);
+  assert.match(script, /controller\.abort\(\), 10000/);
+  assert.match(script, /signal: controller\.signal/);
+  assert.match(script, /window\.clearTimeout\(timeout\)/);
+  assert.match(script, /activatePack\.disabled = false/);
+  assert.match(script, /Activation timed out or is temporarily unavailable/);
   assert.doesNotMatch(script, /MediaRecorder|getUserMedia|SpeechRecognition|WebSocket/);
 });
 

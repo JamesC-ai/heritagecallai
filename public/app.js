@@ -9,6 +9,7 @@ const downloadFree = document.querySelector("#downloadFree");
 const checkoutPack = document.querySelector("#checkoutPack");
 const paymentStatus = document.querySelector("#paymentStatus");
 const packCode = document.querySelector("#packCode");
+const activatePack = document.querySelector("#activatePack");
 const downloadPack = document.querySelector("#downloadPack");
 const packStatus = document.querySelector("#packStatus");
 const CHECKOUT_URL = "https://namebatch.pagecheckai.com/api/checkout?v=heritagecall-20260813&product=heritagecallai&utm_source=heritagecallai&utm_medium=owned&utm_campaign=conversion&utm_content=reviewed_call_plan";
@@ -123,9 +124,12 @@ async function verifyCode(rawCode, { quiet = false } = {}) {
     updatePaidState(quiet ? "Enter a valid HC- activation code." : "That activation code format is not valid.");
     return false;
   }
+  activatePack.disabled = true;
   if (!quiet) packStatus.textContent = "Checking activation code...";
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 10000);
   try {
-    const response = await fetch(VERIFY_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code, product: "heritagecallai" }) });
+    const response = await fetch(VERIFY_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code, product: "heritagecallai" }), signal: controller.signal });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data.valid || data.entitlement !== "family_call_practice_pack") {
       packActive = false;
@@ -139,8 +143,11 @@ async function verifyCode(rawCode, { quiet = false } = {}) {
     return true;
   } catch {
     packActive = false;
-    updatePaidState("Could not reach the license service. Try again, or use support with your PayPal receipt ID.");
+    updatePaidState("Activation timed out or is temporarily unavailable. Your call plan remains on this device; retry shortly.");
     return false;
+  } finally {
+    window.clearTimeout(timeout);
+    activatePack.disabled = false;
   }
 }
 
@@ -156,7 +163,7 @@ downloadFree.addEventListener("click", () => {
     () => { status.textContent = "The free plan download could not start. Your current plan is still available; try again."; },
   );
 });
-document.querySelector("#activatePack").addEventListener("click", () => verifyCode(packCode.value));
+activatePack.addEventListener("click", () => verifyCode(packCode.value));
 downloadPack.addEventListener("click", () => {
   if (!packActive || !planIsCurrent()) return;
   startDownload(
