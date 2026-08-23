@@ -45,6 +45,7 @@ const routes = [
   "japanese-heritage-family-call-practice",
   "mandarin-heritage-family-call-practice",
   "russian-heritage-family-call-practice",
+  "turkish-heritage-family-call-practice",
   "heritage-language-weekly-family-call-plan",
   "family-call-practice-pack-preview",
 ];
