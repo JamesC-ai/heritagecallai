@@ -16,6 +16,7 @@ const routes = [
   "heritage-language-family-call-topics",
   "heritage-speaker-speaking-gap-practice",
   "heritage-language-tutor-conversation-structure",
+  "heritage-language-conversation-topic-ladder",
   "family-language-clarification-practice",
   "reviewed-heritage-language-phrase-planner",
   "adult-heritage-language-conversation-reflection",
