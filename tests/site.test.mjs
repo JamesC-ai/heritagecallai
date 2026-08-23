@@ -12,6 +12,7 @@ test("renders the reviewed family-call planner first", async () => {
   assert.match(html, /id="privacyConfirmed"[^>]*required/);
   assert.match(html, /id="checkoutPack"[^>]*aria-disabled="true"/);
   assert.match(html, /\$19 Family Call Practice Pack/);
+  assert.match(html, /href="\/family-call-practice-pack-preview"/);
   assert.match(html, /assets\/family-call-practice\.png/);
 });
 
@@ -181,7 +182,7 @@ test("ships a second set of reviewed language-specific call guides", async () =>
     assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
     assert.doesNotMatch(html, /guaranteed fluency|native-level|perfect pronunciation|certified translation/i);
   }
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 36);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 37);
 });
 
 test("ships a third set of reviewed language-specific call guides", async () => {
@@ -219,4 +220,19 @@ test("ships a weekly family-call acquisition page", async () => {
   assert.match(home, new RegExp(`href="/${route}"`));
   assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
   assert.doesNotMatch(guide, /guaranteed fluency|native-level|perfect pronunciation|certified translation/i);
+});
+
+test("shows the paid deliverable before checkout", async () => {
+  const route = "family-call-practice-pack-preview";
+  const preview = await readFile(new URL(`${route}/index.html`, dist), "utf8");
+  const sitemap = await readFile(new URL("sitemap.xml", dist), "utf8");
+  assert.match(preview, /Sample Family Call Practice Pack/);
+  assert.match(preview, /Synthetic example/);
+  assert.match(preview, /Four-call progression/);
+  assert.match(preview, /Phrase verification log/);
+  assert.match(preview, /Repair prompts/);
+  assert.match(preview, /Post-call reflection/);
+  assert.match(preview, /Build a free current plan first/);
+  assert.match(preview, /No translation, pronunciation score, proficiency estimate/);
+  assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
 });
