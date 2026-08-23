@@ -26,6 +26,7 @@ const routes = [
   "polish-heritage-family-conversation",
   "bilingual-family-call-topic-switching",
   "heritage-language-call-with-parents",
+  "first-heritage-language-conversation-with-parent",
   "family-recipe-heritage-language-call",
   "family-photo-conversation-practice",
   "holiday-family-call-language-practice",

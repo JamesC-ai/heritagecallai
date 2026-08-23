@@ -182,7 +182,7 @@ test("ships a second set of reviewed language-specific call guides", async () =>
     assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
     assert.doesNotMatch(html, /guaranteed fluency|native-level|perfect pronunciation|certified translation/i);
   }
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 40);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 41);
 });
 
 test("ships a third set of reviewed language-specific call guides", async () => {
@@ -220,6 +220,21 @@ test("ships a weekly family-call acquisition page", async () => {
   assert.match(home, new RegExp(`href="/${route}"`));
   assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
   assert.doesNotMatch(guide, /guaranteed fluency|native-level|perfect pronunciation|certified translation/i);
+});
+
+test("ships a first heritage-language conversation with a parent guide", async () => {
+  const route = "first-heritage-language-conversation-with-parent";
+  const guide = await readFile(new URL(`${route}/index.html`, dist), "utf8");
+  const home = await readFile(new URL("index.html", dist), "utf8");
+  const sitemap = await readFile(new URL("sitemap.xml", dist), "utf8");
+  assert.match(guide, /Plan one first conversation, not a fluency reveal/i);
+  assert.equal((guide.match(/utm_source=seo/g) || []).length, 2);
+  assert.match(guide, /trusted speaker familiar with the family variety/i);
+  assert.match(guide, /does not translate, score pronunciation, predict a parent.s reaction/i);
+  assert.match(guide, /Do not secretly record the conversation or turn it into a test/i);
+  assert.match(home, new RegExp(`href="/${route}"`));
+  assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
+  assert.doesNotMatch(guide, /guaranteed fluency|native-level|perfect pronunciation|repair your relationship/i);
 });
 
 test("ships a structured tutor-session acquisition page", async () => {
