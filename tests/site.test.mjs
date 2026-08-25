@@ -182,7 +182,7 @@ test("ships a second set of reviewed language-specific call guides", async () =>
     assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
     assert.doesNotMatch(html, /guaranteed fluency|native-level|perfect pronunciation|certified translation/i);
   }
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 41);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 42);
 });
 
 test("ships a third set of reviewed language-specific call guides", async () => {
@@ -234,6 +234,23 @@ test("ships a first heritage-language conversation with a parent guide", async (
   assert.match(guide, /Do not secretly record the conversation or turn it into a test/i);
   assert.match(home, new RegExp(`href="/${route}"`));
   assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
+  assert.doesNotMatch(guide, /guaranteed fluency|native-level|perfect pronunciation|repair your relationship/i);
+});
+
+test("ships a consent-first family call correction agreement", async () => {
+  const route = "heritage-language-family-call-correction-agreement";
+  const guide = await readFile(new URL(`${route}/index.html`, dist), "utf8");
+  const home = await readFile(new URL("index.html", dist), "utf8");
+  const sitemap = await readFile(new URL("sitemap.xml", dist), "utf8");
+  assert.match(guide, /Agree on correction before the family call/i);
+  assert.match(guide, /correct now, save for later, or skip/);
+  assert.match(guide, /one or two reviewed correction targets/i);
+  assert.match(guide, /does not judge accent, identity, belonging, fluency/);
+  assert.match(guide, /Do not secretly record, transcribe, or score the call/);
+  assert.equal((guide.match(/utm_source=seo/g) || []).length, 2);
+  assert.match(home, new RegExp(`href="/${route}"`));
+  assert.match(sitemap, new RegExp(`heritagecall\\.pagecheckai\\.com/${route}`));
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 42);
   assert.doesNotMatch(guide, /guaranteed fluency|native-level|perfect pronunciation|repair your relationship/i);
 });
 
